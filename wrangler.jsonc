@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema zur.cloudflare.com/wrangler/config-schema.json",
+  "$schema": "https://schema.cloudflare.com/wrangler/config-schema.json",
   "name": "minisocial-api",
   "main": "src/index.js",
   "compatibility_date": "2026-12-28",
