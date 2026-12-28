@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>MiniSocial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MiniSocial home"><span class="brand-mark">m</span> minisocial</a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="explore"><span>⌕</span> Explore</button>
+        <button class="nav-link" data-view="reels"><span>▣</span> Reels</button>
+        <button class="nav-link" data-view="messages"><span>✉</span> Messages</button>
+        <button class="nav-link" data-view="notifications"><span>♡</span> Notifications</button>
+        <button class="nav-link" data-view="profile"><span>◉</span> Profile</button>
+      </nav>
+      <button class="create-button" id="createPost">＋ Create post</button>
+      <div class="sidebar-bottom"><span class="avatar avatar-small">F</span><span><b>Your profile</b><small>@yourname</small></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header"><a class="brand" href="#"><span class="brand-mark">m</span> minisocial</a><button id="mobileCreate" class="icon-button" aria-label="Create post">＋</button></header>
+      <section id="homeView" class="view">
+        <div class="feed-layout">
+          <div class="feed-column">
+            <section class="stories-panel">
+              <div class="section-heading"><h2>Stories</h2><span>See all</span></div>
+              <div id="stories" class="stories"></div>
+            </section>
+            <div class="feed-heading"><h1>For you</h1><span>Fresh posts from your community</span></div>
+            <section id="feed" class="feed" aria-live="polite"></section>
+          </div>
+          <aside class="right-rail">
+            <div class="my-profile"><span class="avatar">F</span><span><b>Your profile</b><small>@yourname</small></span><button class="text-button" data-view="profile">Switch</button></div>
+            <div class="suggestions"><div class="section-heading"><h3>Suggested for you</h3><span>See all</span></div><div id="suggestions"></div></div>
+            <p class="muted footer-note">About · Help · Privacy · Terms<br>© 2026 MINISOCIAL</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="exploreView" class="view hidden"><div class="page-heading"><h1>Explore</h1><p>Discover photos and creators.</p></div><div id="exploreGrid" class="explore-grid"></div></section>
+      <section id="reelsView" class="view hidden"><div class="page-heading"><h1>Reels</h1><p>Short videos shared by accounts you follow.</p></div><div id="reelsList" class="reels-list"></div></section>
+      <section id="messagesView" class="view hidden"><div class="page-heading"><h1>Messages</h1><p>Your conversations will appear here.</p></div><div class="empty-state">✉<h2>Your messages</h2><p>This demo inbox is ready for a messaging backend.</p></div></section>
+      <section id="notificationsView" class="view hidden"><div class="page-heading"><h1>Notifications</h1><p>You're all caught up.</p></div><div class="empty-state">♡<h2>No new notifications</h2></div></section>
+      <section id="profileView" class="view hidden"><div class="profile-header"><span class="avatar avatar-large">F</span><div><h1>Your profile</h1><p>@yourname</p><div class="profile-stats"><b>3 <small>posts</small></b><b>128 <small>followers</small></b><b>204 <small>following</small></b></div></div></div><div id="profileGrid" class="explore-grid"></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="postDialog" class="post-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <h2>Create a post</h2><label for="postCaption">Caption</label><textarea id="postCaption" rows="4" placeholder="Write something..."></textarea>
+    <label for="postImage">Image URL (optional)</label><input id="postImage" type="url" placeholder="https://example.com/photo.jpg">
+    <button id="publishPost" class="primary-button">Share post</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
